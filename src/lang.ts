@@ -15,6 +15,10 @@ export const ocrLanguages = {
 		flag: '🇨🇳',
 		fullname: 'Chinese',
 	},
+	korean: {
+		flag: '🇰🇷',
+		fullname: 'Korean',
+	},
 	grc: {
 		flag: '🇬🇷',
 		fullname: 'Ancient Greek',

@@ -1,3 +1,5 @@
+import type {AvailableOcrLanguages} from '../lang.js'
+
 const CACHE_NAME = 'paddleocr-models-v1'
 
 const MODEL_URLS = {
@@ -5,6 +7,7 @@ const MODEL_URLS = {
 		'https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_det_onnx_infer.tar',
 	recognition:
 		'https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_rec_onnx_infer.tar',
+	koreanRecognition: `${import.meta.env.BASE_URL}ocr/korean/model.tar`,
 } as const
 
 export type OcrModelName = keyof typeof MODEL_URLS
@@ -156,11 +159,15 @@ async function downloadModel(
 }
 
 export async function getOcrModelAssets(
+	language: AvailableOcrLanguages,
 	onProgress?: ProgressCallback,
 ): Promise<OcrModelAssets> {
+	const recognitionModel =
+		language === 'korean' ? 'koreanRecognition' : 'recognition'
+
 	const [detection, recognition] = await Promise.all([
 		downloadModel('detection', onProgress),
-		downloadModel('recognition', onProgress),
+		downloadModel(recognitionModel, onProgress),
 	])
 
 	const detectionUrl = URL.createObjectURL(detection)

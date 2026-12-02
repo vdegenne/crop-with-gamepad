@@ -47,7 +47,9 @@ export class OCR {
 	}
 
 	async createPaddleOCR(language: AvailableOcrLanguages, generation: number) {
-		const assets = await getOcrModelAssets((progress) => {
+		const isKorean = language === 'korean'
+
+		const assets = await getOcrModelAssets(language, (progress) => {
 			if (generation === this.#languageGeneration) {
 				this.onProgress?.(progress)
 			}
@@ -61,15 +63,17 @@ export class OCR {
 			const {PaddleOCR} = await import('@paddleocr/paddleocr-js')
 
 			return await PaddleOCR.create({
-				lang: language,
-				ocrVersion: 'PP-OCRv6',
+				lang: isKorean ? 'en' : language,
+				ocrVersion: isKorean ? 'PP-OCRv5' : 'PP-OCRv6',
 
 				textDetectionModelName: 'PP-OCRv6_small_det',
 				textDetectionModelAsset: {
 					url: assets.detectionUrl,
 				},
 
-				textRecognitionModelName: 'PP-OCRv6_small_rec',
+				textRecognitionModelName: isKorean
+					? 'korean_PP-OCRv5_mobile_rec'
+					: 'PP-OCRv6_small_rec',
 				textRecognitionModelAsset: {
 					url: assets.recognitionUrl,
 				},
