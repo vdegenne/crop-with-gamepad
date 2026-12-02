@@ -85,6 +85,7 @@
 		}
 	},
 	"devDependencies": {
+		"@mahmoodkhalil/material-web-3-demo": "^0.1.1",
 		"@material/mwc-top-app-bar": "^0.27.0",
 		"@material/web": "^2.5.1-nightly.a0bab1d.0",
 		"@paddleocr/paddleocr-js": "^0.4.2",
