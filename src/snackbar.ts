@@ -15,6 +15,9 @@ export interface ToastOptions {
 }
 
 let snackbar: SnackbarElement | null = null
+let toastQueue = Promise.resolve()
+
+const MIN_DELAY = 10
 
 function getSnackbar() {
 	if (!snackbar) {
@@ -25,14 +28,7 @@ function getSnackbar() {
 	return snackbar
 }
 
-export function toast(): Promise<void>
-export function toast(options: ToastOptions): Promise<void>
-export function toast(
-	message: string,
-	options?: Omit<ToastOptions, 'message'>,
-): Promise<void>
-
-export async function toast(
+async function showToast(
 	messageOrOptions: string | ToastOptions = 'Hello world',
 	options: Omit<ToastOptions, 'message'> = {},
 ) {
@@ -80,4 +76,28 @@ export async function toast(
 	}
 
 	return snackbar.show()
+}
+
+export function toast(): Promise<void>
+export function toast(options: ToastOptions): Promise<void>
+export function toast(
+	message: string,
+	options?: Omit<ToastOptions, 'message'>,
+): Promise<void>
+
+export function toast(
+	messageOrOptions: string | ToastOptions = 'Hello world',
+	options: Omit<ToastOptions, 'message'> = {},
+) {
+	const next = toastQueue.then(async function () {
+		await new Promise<void>(function (resolve) {
+			setTimeout(resolve, MIN_DELAY)
+		})
+
+		return showToast(messageOrOptions, options)
+	})
+
+	toastQueue = next.catch(function () {})
+
+	return next
 }

@@ -268,6 +268,8 @@ export class OCR {
 			const ocr = await this.getPaddleOCR()
 			if (!ocr) return
 
+			toast({message: 'Analyzing, please wait...'})
+			await sleep(500)
 			const [result] = await ocr.predict(blob)
 
 			if (result === undefined) {
