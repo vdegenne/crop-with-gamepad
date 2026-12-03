@@ -195,8 +195,6 @@ class GamepadController extends ReactiveController {
 						// } else {
 						// 	window.location.href = url
 						// }
-						getMainPage()?.predict()
-						return
 						const text =
 							getMainPage().getFrameText() ?? (await getMainPage()?.predict())
 						if (text) {
