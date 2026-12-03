@@ -76,8 +76,12 @@ export class PaddleOCRClient {
 	}
 
 	async health(): Promise<boolean> {
-		const response = await fetch(`${this.baseUrl}/health`)
-		return response.ok
+		try {
+			const response = await fetch(`${this.baseUrl}/health`)
+			return response.ok
+		} catch {
+			return false
+		}
 	}
 }
 
