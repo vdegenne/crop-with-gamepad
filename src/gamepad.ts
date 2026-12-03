@@ -137,7 +137,7 @@ class GamepadController extends ReactiveController {
 						main.copyCroppedImageInClipboard()
 						break
 					case Mode.TERTIARY:
-						const text = await getMainPage().recognizeOcr()
+						const text = await getMainPage().predict()
 						if (text) {
 							copyToClipboard(text)
 							toast({
@@ -165,7 +165,7 @@ class GamepadController extends ReactiveController {
 					case Mode.NORMAL:
 						let text = main.ocr.getFrameText()
 						if (!text) {
-							text = await main.recognizeOcr()
+							text = await main.predict()
 						}
 						if (text) {
 							ttsPlayer.play([text, store.ocrLanguage])
@@ -195,9 +195,10 @@ class GamepadController extends ReactiveController {
 						// } else {
 						// 	window.location.href = url
 						// }
+						getMainPage()?.predict()
+						return
 						const text =
-							getMainPage().getFrameText() ??
-							(await getMainPage()?.recognizeOcr())
+							getMainPage().getFrameText() ?? (await getMainPage()?.predict())
 						if (text) {
 							if (store.openLinksInNewTab) {
 								textSelectorOpen(text)

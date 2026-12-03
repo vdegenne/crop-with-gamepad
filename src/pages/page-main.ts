@@ -5,6 +5,7 @@ import {customElement, query, state} from 'lit/decorators.js'
 import {playShutterAudio} from '../assets/assets.js'
 import {cropper} from '../cropper.js'
 import {ocrLanguages} from '../lang.js'
+import {ocrClient} from '../ocr/client.js'
 import {OCR} from '../ocr/index.js'
 import {toast} from '../snackbar.js'
 import {store} from '../store.js'
@@ -281,7 +282,7 @@ export class PageMain extends PageElement {
 		return this.#ocr.getFrameText()
 	}
 
-	async recognizeOcr() {
+	async predict() {
 		const {x1, y1, x2, y2} = cropper
 
 		const blob = await getCroppedImageBlob(this.imgElement, {
@@ -293,6 +294,15 @@ export class PageMain extends PageElement {
 
 		if (!blob) return
 
-		return this.#ocr.recognize(blob)
+		if (await ocrClient.health()) {
+			toast('Contacting server...')
+			const result = await ocrClient.predict(blob, {
+				language: store.ocrLanguage,
+			})
+
+			return result.flatMap((item) => item.res.rec_texts).join('\n')
+		} else {
+			return this.#ocr.predict(blob)
+		}
 	}
 }

@@ -19,9 +19,9 @@ export const ocrLanguages = {
 		flag: '🇰🇷',
 		fullname: 'Korean',
 	},
-	grc: {
+	el: {
 		flag: '🇬🇷',
-		fullname: 'Ancient Greek',
+		fullname: 'Greek',
 	},
 } as const
 

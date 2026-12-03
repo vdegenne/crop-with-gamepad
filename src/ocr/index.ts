@@ -4,7 +4,7 @@ import {toast} from '../snackbar.js'
 import {sleep} from '../utils.js'
 import {getOcrModelAssets, type OcrModelProgress} from './models.js'
 
-export const unimplementedOcrLanguages = ['grc'] as const
+export const unimplementedOcrLanguages = ['el'] as const
 
 export type OcrProgress =
 	OcrModelProgress | {stage: 'initializing'} | {stage: 'ready'}
@@ -84,7 +84,7 @@ export class OCR {
 	}
 
 	async getPaddleOCR() {
-		if (this.#language === 'grc') {
+		if (this.#language === 'el') {
 			toast({
 				message: `OCR language "${this.#language}" is not implemented.`,
 			})
@@ -263,7 +263,7 @@ export class OCR {
 		return frames[this.#framedIndex - 1]?.text
 	}
 
-	async recognize(blob: Blob) {
+	async predict(blob: Blob) {
 		try {
 			const ocr = await this.getPaddleOCR()
 			if (!ocr) return
