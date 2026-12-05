@@ -30,7 +30,11 @@ export let main: PageMain
 
 @customElement('page-main')
 @withController(store)
-@withStyles(css``)
+@withStyles(css`
+	#container {
+		background-color: var(--md-sys-color-outline);
+	}
+`)
 export class PageMain extends PageElement {
 	@state() blobUrl?: string
 
@@ -118,7 +122,7 @@ export class PageMain extends PageElement {
 					? html`
 							<div
 								id="container"
-								class="fixed inset-0 flex items-center justify-center bg-(--md-sys-color-primary)"
+								class="fixed inset-0 flex items-center justify-center"
 							>
 								<div class="relative">
 									<img src="${this.blobUrl}" class="block" />
