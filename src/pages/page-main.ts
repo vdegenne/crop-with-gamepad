@@ -32,7 +32,7 @@ export let main: PageMain
 @withController(store)
 @withStyles(css`
 	#container {
-		background-color: var(--md-sys-color-outline);
+		background-color: var(--md-sys-color-surface);
 	}
 `)
 export class PageMain extends PageElement {
