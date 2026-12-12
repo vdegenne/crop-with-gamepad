@@ -217,15 +217,15 @@ export class PageMain extends PageElement {
 			const marginY = naturalHeight * 0.25
 
 			let values: CropValues = {
-				x1: marginX,
-				y1: marginY,
-				x2: naturalWidth - marginX,
-				y2: naturalHeight - marginY,
+				x1: cropper.x1 ?? marginX,
+				y1: cropper.y1 ?? marginY,
+				x2: cropper.x2 ?? naturalWidth - marginX,
+				y2: cropper.y2 ?? naturalHeight - marginY,
 			}
 
-			if (store.defaultCropValues) {
-				values = store.defaultCropValues
-			}
+			// if (store.defaultCropValues) {
+			// 	values = store.defaultCropValues
+			// }
 
 			cropper.setCrop(values)
 		}

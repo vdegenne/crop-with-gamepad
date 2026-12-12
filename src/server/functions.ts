@@ -1,5 +1,4 @@
 import {cropper} from '../cropper'
-import {toast} from '../snackbar'
 import {store} from '../store'
 
 export function lockDefaultCropRegion() {
@@ -9,5 +8,5 @@ export function lockDefaultCropRegion() {
 		x2: cropper.x2,
 		y2: cropper.y2,
 	}
-	toast({message: 'Crop values saved'})
+	// toast({message: 'Crop values saved'})
 }
