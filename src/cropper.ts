@@ -156,6 +156,15 @@ export class CropperElement extends LitElement {
 	saveValues() {
 		this.#saveValuesDebouncer.call()
 	}
+
+	selectAll() {
+		this.setCrop({
+			x1: 0,
+			y1: 0,
+			x2: this.bounds.w,
+			y2: this.bounds.h,
+		})
+	}
 }
 
 export const cropper = new CropperElement()

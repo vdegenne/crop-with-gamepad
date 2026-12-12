@@ -178,15 +178,16 @@ class GamepadController extends ReactiveController {
 			gamepad.for(X).before(async ({mode}) => {
 				switch (mode) {
 					case Mode.NORMAL:
-						if (isCycling) return
-						try {
-							isCycling = true
-							await getMainPage()?.cycleFrame()
-						} catch (err) {
-							console.log(err)
-						} finally {
-							isCycling = false
-						}
+						cropper.selectAll()
+						// if (isCycling) return
+						// try {
+						// 	isCycling = true
+						// 	await getMainPage()?.cycleFrame()
+						// } catch (err) {
+						// 	console.log(err)
+						// } finally {
+						// 	isCycling = false
+						// }
 						break
 					case Mode.PRIMARY:
 						// const url = 'https://chatgpt.com/'
