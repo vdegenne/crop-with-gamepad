@@ -277,12 +277,12 @@ export async function getClipboardImage(): Promise<Blob | null> {
 
 export async function getRemoteImage(): Promise<Blob | null> {
 	const params = new URLSearchParams(window.location.search)
-	const src = params.get('src')
+	const url = params.get('url')
 
-	if (!src) return null
+	if (!url) return null
 
 	try {
-		const response = await fetch(src)
+		const response = await fetch(url)
 		if (!response.ok) return null
 
 		return await response.blob()
